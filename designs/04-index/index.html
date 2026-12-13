@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Exchange · Concept 4: Index</title>
+<meta name="description" content="The Exchange, a magazine of the IBA community at the University of Dhaka.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/base.css">
+<style>
+/*
+  CONCEPT 4 — INDEX
+  Swiss and orderly: a 12-column grid, a numbered index of every
+  piece, a preview that follows the cursor, a live Dhaka clock.
+*/
+:root{
+  --bg:#f2f1ec; --card:#e8e6df; --ink:#111110; --muted:#6b6962; --faint:#a19e95; --line:#d3d0c6;
+  --serif:"EB Garamond",Garamond,Georgia,serif; --sans:"Hanken Grotesk",system-ui,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1); --btn-radius:2px;
+}
+body{font-family:var(--sans);font-size:.95rem;line-height:1.5}
+.g{display:grid;grid-template-columns:repeat(12,1fr);column-gap:1.25rem;padding:0 1.5rem}
+.s{font-family:var(--serif)}
+.k{font:500 .7rem/1.2 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-weight:400;margin:0}
+.num{font-variant-numeric:tabular-nums}
+
+/* Header */
+.hd{position:sticky;top:0;z-index:20;background:var(--bg);padding-top:1.1rem;padding-bottom:1.1rem;border-bottom:1px solid var(--line);align-items:baseline}
+.hd a{text-decoration:none}
+.hd .logo{grid-column:1/4;font-family:var(--serif);font-size:1.35rem;line-height:1}
+.hd nav{grid-column:5/10;display:flex;gap:1.6rem}
+.hd nav a{color:var(--faint);transition:color .25s}
+.hd nav a:hover,.hd nav a.active{color:var(--ink)}
+.hd nav a.active::before{content:"● ";font-size:.6em;vertical-align:.2em}
+.hd .clock{grid-column:10/13;text-align:right;color:var(--muted)}
+
+/* Home statement */
+.intro{padding-top:9rem;padding-bottom:6rem}
+.intro .k{grid-column:1/3;padding-top:.9rem}
+.intro h1{grid-column:3/13;font-family:var(--serif);font-size:clamp(2.4rem,5.4vw,5.6rem);line-height:1.02;letter-spacing:-.022em}
+.intro h1 i{color:var(--muted)}
+.intro h1 .ch{display:inline-block;opacity:0;transform:translateY(.25em);filter:blur(4px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease);transition-delay:calc(var(--d)*26ms)}
+.intro h1.in .ch{opacity:1;transform:none;filter:none}
+.intro .p{grid-column:3/8;margin-top:3rem;font-size:1.05rem;color:var(--muted);max-width:34rem}
+.intro .links{grid-column:9/13;margin-top:3rem;display:flex;gap:1rem;align-items:flex-start;justify-content:flex-end}
+
+/* Index list */
+.list-hd{padding-top:1rem;padding-bottom:.8rem;border-top:1px solid var(--ink)}
+.list-hd > *{align-self:end}
+.idx{list-style:none;margin:0;padding:0}
+.idx a{position:relative;align-items:baseline;padding-top:1.05rem;padding-bottom:1.05rem;border-top:1px solid var(--line);text-decoration:none;transition:color .3s}
+.idx li:last-child a{border-bottom:1px solid var(--line)}
+.c-n{grid-column:1/2}
+.c-t{grid-column:2/7}
+.c-ty{grid-column:7/9}
+.c-a{grid-column:9/11}
+.c-d{grid-column:11/13;text-align:right}
+.idx .c-t{font-family:var(--serif);font-size:1.65rem;line-height:1.1;transition:transform .6s var(--ease)}
+.idx .c-n,.idx .c-ty,.idx .c-a,.idx .c-d{color:var(--muted)}
+.idx a::before{content:"";position:absolute;left:0;right:0;top:0;bottom:0;background:var(--card);transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--ease);z-index:-1}
+.idx a:hover::before{transform:scaleY(1)}
+.idx a:hover .c-t{transform:translateX(.8rem)}
+.idx:hover a:not(:hover){color:var(--faint)}
+.idx:hover a:not(:hover) .c-t{color:var(--faint)}
+.idx li{position:relative;z-index:0}
+
+/* Floating preview */
+.pv{position:fixed;left:0;top:0;z-index:40;width:18rem;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .35s var(--ease)}
+.pv.on{opacity:1}
+.pv .ph{aspect-ratio:4/3;transition:background .4s}
+@media (hover:none){.pv{display:none}}
+
+/* Formats band */
+.formats{padding-top:7rem}
+.formats .k:first-child{grid-column:1/3}
+.fmt{grid-column:3/13;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink)}
+.fmt a{padding:1.2rem 0 2.4rem;border-bottom:1px solid var(--line);text-decoration:none}
+.fmt b{display:block;font-family:var(--serif);font-weight:400;font-size:4rem;line-height:1;margin-top:1.2rem;transition:transform .6s var(--ease)}
+.fmt a:hover b{transform:translateY(-.3rem);font-style:italic}
+
+.band{margin-top:8rem;background:var(--ink);color:var(--bg);padding-top:5rem;padding-bottom:5rem}
+.band .k{color:var(--faint);grid-column:1/3}
+.band h2{grid-column:3/10;font-family:var(--serif);font-size:clamp(2.2rem,4.5vw,4.4rem);line-height:1}
+.band .btn{grid-column:11/13;justify-self:end;align-self:end;background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.band .btn:hover{background:transparent;color:var(--bg)}
+
+/* Hub */
+.hub-hd{padding-top:6rem;padding-bottom:2rem;align-items:end}
+.hub-hd h1{grid-column:1/8;font-family:var(--serif);font-size:clamp(4rem,12vw,12rem);line-height:.82;letter-spacing:-.04em}
+.hub-hd h1 sup{font-family:var(--sans);font-size:.9rem;letter-spacing:0;vertical-align:top;margin-left:.6rem;color:var(--muted)}
+.hub-hd p{grid-column:9/13;color:var(--muted);margin:0}
+.tools{padding-top:1rem;padding-bottom:1rem;border-top:1px solid var(--ink);align-items:center}
+.filters{grid-column:1/10;display:flex;flex-wrap:wrap;gap:.4rem}
+.filters button{background:none;border:1px solid var(--line);border-radius:2px;padding:.45rem .7rem;font:500 .72rem/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);transition:all .3s var(--ease)}
+.filters button sup{font-size:.6rem;margin-left:.15em}
+.filters button:hover{border-color:var(--ink);color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sort{grid-column:10/13;display:flex;justify-content:flex-end;gap:1rem}
+.sort button{background:none;border:0;padding:0;font:500 .72rem/1 var(--sans);text-transform:uppercase;letter-spacing:.04em;color:var(--faint)}
+.sort button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:.3em}
+
+/* Piece */
+.piece{padding-top:5rem}
+.piece aside{grid-column:1/4;position:sticky;top:6rem;align-self:start;display:grid;gap:1.4rem}
+.piece aside div{display:grid;gap:.3rem;border-top:1px solid var(--line);padding-top:.7rem}
+.piece .main{grid-column:4/12}
+.piece h1{font-family:var(--serif);font-size:clamp(2.6rem,5.5vw,5.4rem);line-height:.98;letter-spacing:-.025em}
+.piece .dek{font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--muted);margin:1.5rem 0 0;max-width:40rem;line-height:1.3}
+.piece .ph{aspect-ratio:16/9;margin:3rem 0}
+.prose{max-width:38rem}
+.prose p{font-family:var(--serif);font-size:1.32rem;line-height:1.62;margin:0 0 1.1em}
+
+/* About */
+.about{padding-top:6rem}
+.about .k{grid-column:1/3;padding-top:.6rem}
+.about .txt{grid-column:3/10}
+.about .txt p{font-family:var(--serif);font-size:clamp(1.5rem,2.4vw,2.2rem);line-height:1.2;margin:0 0 1.2rem}
+.about .txt p:not(:first-child){color:var(--muted)}
+.about dl{grid-column:3/10;display:grid;grid-template-columns:12rem 1fr;margin:3rem 0 0;border-top:1px solid var(--ink)}
+.about dt,.about dd{margin:0;padding:.9rem 0;border-bottom:1px solid var(--line)}
+.about dt{color:var(--muted)}
+
+/* Submit */
+.submit{padding-top:6rem}
+.submit .k{grid-column:1/3;padding-top:.8rem}
+.submit h1{grid-column:3/13;font-family:var(--serif);font-size:clamp(3rem,7vw,7rem);line-height:.95;letter-spacing:-.03em}
+.submit .body{grid-column:3/13;margin-top:4rem}
+.submit .sub-options{grid-template-columns:1fr 2fr;gap:1.25rem;border-top:1px solid var(--ink);padding-top:1.5rem}
+.submit .sub-option h3{font-size:2rem}
+.sub-form h3{margin-bottom:1.8rem}
+.sub-form input,.sub-form select,.sub-form textarea{font-size:1.2rem}
+
+footer{margin-top:9rem;padding-top:1.1rem;padding-bottom:5.5rem;border-top:1px solid var(--line);color:var(--muted)}
+footer span:nth-child(1){grid-column:1/5}
+footer span:nth-child(2){grid-column:5/10}
+footer span:nth-child(3){grid-column:10/13;text-align:right}
+
+@media (max-width:860px){
+  .g{grid-template-columns:repeat(4,1fr)}
+  .g > *{grid-column:1/-1!important}
+  .hd nav{order:3}.hd .clock{display:none}
+  .idx a{grid-template-columns:2rem 1fr}.idx .c-n{grid-column:1/2!important}.idx .c-t{grid-column:2/-1!important}
+  .idx .c-ty,.idx .c-a{grid-column:2/-1!important;font-size:.85rem}.idx .c-d{display:none}
+  .list-hd{display:none}
+  .fmt{grid-template-columns:1fr 1fr}
+  .piece aside{position:static;grid-template-columns:1fr 1fr;margin-bottom:2rem}
+  .submit .sub-options{grid-template-columns:1fr;gap:3rem}
+  .about dl{grid-template-columns:1fr 1fr}
+  .band .btn{justify-self:start;margin-top:2rem}
+  .sort{justify-content:flex-start;margin-top:1rem}
+}
+</style>
+</head>
+<body data-concept="4">
+<a class="skip" href="#app">Skip to content</a>
+<header class="hd g">
+  <a class="logo" href="#/">The Exchange</a>
+  <nav aria-label="Main">
+    <a href="#/" data-nav="home">Front</a>
+    <a href="#/hub" data-nav="hub">Index</a>
+    <a href="#/about" data-nav="about">About</a>
+    <a href="#/submit" data-nav="submit">Submit</a>
+  </nav>
+  <span class="clock num" id="clock">Dhaka</span>
+</header>
+
+<main id="app" tabindex="-1"></main>
+<div class="pv" aria-hidden="true"><div class="ph"></div></div>
+
+<footer class="g k">
+  <span>The Exchange — IBA, University of Dhaka</span>
+  <span>Design concept · Sample content</span>
+  <span>Issue <span class="num" id="fno"></span></span>
+</footer>
+
+<script src="../../assets/content.js"></script>
+<script src="../../assets/core.js"></script>
+<script>
+const { esc, date, byline, ph, items, data, reduce } = EX;
+document.getElementById("fno").textContent = String(data.issue.number).padStart(2, "0");
+
+// Live Dhaka time
+const clk = document.getElementById("clock");
+const tickClock = () => clk.textContent = "Dhaka " + new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Dhaka", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+tickClock(); setInterval(tickClock, 1000);
+
+const pad = (n) => String(n).padStart(3, "0");
+const chars = (s) => { let d = 0; return s.split(" ").map((w) => `<span style="white-space:nowrap">${[...w].map((c) => `<span class="ch" style="--d:${d++}">${c}</span>`).join("")}</span>`).join(" "); };
+
+const row = (i, k) => `
+  <li data-type="${esc(i.type)}">
+    <a class="g" href="#/piece/${i.id}" data-tone="${i.tone}" data-reveal>
+      <span class="c-n num k">${pad(k + 1)}</span>
+      <span class="c-t">${esc(i.title)}</span>
+      <span class="c-ty">${esc(i.type)}</span>
+      <span class="c-a">${byline(i)}</span>
+      <span class="c-d num">${date(i.date, "short")}</span>
+    </a>
+  </li>`;
+
+const listHead = `<div class="list-hd g k"><span class="c-n">No.</span><span class="c-t">Title</span><span class="c-ty">Format</span><span class="c-a">Contributor</span><span class="c-d">Date</span></div>`;
+
+let order = "new";
+const sorted = () => {
+  const a = [...items];
+  if (order === "old") a.sort((x, y) => x.date.localeCompare(y.date));
+  else if (order === "az") a.sort((x, y) => x.title.localeCompare(y.title));
+  else a.sort((x, y) => y.date.localeCompare(x.date));
+  return a;
+};
+
+EX.router({
+  home: () => `
+    <section class="intro g">
+      <p class="k">(Issue ${String(data.issue.number).padStart(2, "0")})</p>
+      <h1 data-reveal>${chars("A magazine of the IBA community, where students and alumni")} <i>${chars("trade what they know.")}</i></h1>
+      <p class="p" data-reveal>${esc(data.intro)}</p>
+      <div class="links" data-reveal><a class="btn" href="#/hub">Open the index</a></div>
+    </section>
+    <section>
+      ${listHead}
+      <ol class="idx">${items.slice(0, 6).map(row).join("")}</ol>
+    </section>
+    <section class="formats g">
+      <p class="k">Formats</p>
+      <div class="fmt">
+        ${EX.types().slice(0, 8).map((t) => `<a href="#/hub" data-reveal><span class="k">${esc(t)}</span><b class="num">${String(EX.count(t)).padStart(2, "0")}</b></a>`).join("")}
+      </div>
+    </section>
+    <section class="band g">
+      <p class="k">Open call</p>
+      <h2 data-reveal>Written something worth trading? Send it to the editors.</h2>
+      <a class="btn" href="#/submit">Submit &rarr;</a>
+    </section>`,
+
+  hub: () => `
+    <section class="hub-hd g">
+      <h1 data-reveal>Index<sup class="num">(${items.length})</sup></h1>
+      <p data-reveal>Every essay, interview, film, podcast, letter and photograph published by The Exchange, in one list.</p>
+    </section>
+    <div class="tools g">
+      ${EX.filters("filters")}
+      <div class="sort" role="toolbar" aria-label="Sort">
+        <button type="button" data-sort="new" aria-pressed="${order === "new"}">Newest</button>
+        <button type="button" data-sort="old" aria-pressed="${order === "old"}">Oldest</button>
+        <button type="button" data-sort="az" aria-pressed="${order === "az"}">A–Z</button>
+      </div>
+    </div>
+    ${listHead}
+    <ol class="idx" id="idx">${sorted().map(row).join("")}</ol>`,
+
+  piece: (id) => {
+    const i = EX.byId(id) || items[0];
+    return `
+    <article class="piece g">
+      <aside>
+        <div><span class="k">Format</span><span>${esc(i.type)}</span></div>
+        <div><span class="k">Contributor</span><span>${byline(i)}</span></div>
+        <div><span class="k">Published</span><span>${date(i.date)}</span></div>
+        <div><span class="k">Length</span><span>${esc(i.length)}</span></div>
+        <div><a class="k" href="#/hub" style="color:var(--ink)">&larr; Back to index</a></div>
+      </aside>
+      <div class="main">
+        <h1 data-reveal>${esc(i.title)}</h1>
+        <p class="dek" data-reveal>${esc(i.dek)}</p>
+        <div data-reveal>${ph(i)}</div>
+        <div class="prose">${data.sampleBody.map((p) => `<p data-reveal>${esc(p)}</p>`).join("")}</div>
+      </div>
+    </article>`;
+  },
+
+  about: () => `
+    <section class="about g">
+      <p class="k">About</p>
+      <div class="txt">${data.about.map((p) => `<p data-reveal>${esc(p)}</p>`).join("")}</div>
+      <dl data-reveal>
+        ${data.editors.map((e) => `<dt>${esc(e.role)}</dt><dd>${esc(e.name)}</dd>`).join("")}
+        <dt>Contact</dt><dd><a href="mailto:${esc(data.contact)}">${esc(data.contact)}</a></dd>
+      </dl>
+    </section>`,
+
+  submit: () => `
+    <section class="submit g">
+      <p class="k">Submit</p>
+      <h1 data-reveal>Send us your work.</h1>
+      <div class="body" data-reveal>${EX.submitBody()}</div>
+    </section>`
+}, {
+  after: (name, app) => {
+    const sort = app.querySelector(".sort");
+    if (sort) sort.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-sort]"); if (!b) return;
+      order = b.dataset.sort;
+      sort.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+      const f = app.querySelector(".filters [aria-pressed=true]").dataset.filter;
+      const list = app.querySelector("#idx");
+      list.innerHTML = sorted().map(row).join("");
+      list.querySelectorAll("li").forEach((li) => { li.classList.toggle("is-hidden", f !== "*" && li.dataset.type !== f); li.querySelector("a").classList.add("in", "pop"); });
+    });
+  }
+});
+
+// Preview that follows the cursor over index rows
+const pv = document.querySelector(".pv"), pvph = pv.querySelector(".ph");
+let px = 0, py = 0, tx = 0, ty = 0, vx = 0;
+addEventListener("pointermove", (e) => {
+  vx = e.clientX - tx; tx = e.clientX; ty = e.clientY;
+  const a = e.target.closest(".idx a");
+  pv.classList.toggle("on", !!a);
+  if (a) pvph.style.setProperty("--tone", a.dataset.tone);
+});
+(function loop() {
+  px += (tx - px) * .14; py += (ty - py) * .14;
+  const rot = reduce ? 0 : Math.max(-8, Math.min(8, (tx - px) * .06));
+  pv.style.transform = `translate(${px + 40}px,${py}px) translate(0,-50%) rotate(${rot}deg)`;
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Exchange · Concept 3: Gallery</title>
+<meta name="description" content="The Exchange, a magazine of the IBA community at the University of Dhaka.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/base.css">
+<style>
+/*
+  CONCEPT 3 — GALLERY
+  Oversized italic serif, a draggable rail of work, a slow
+  marquee, and a cursor that says "Read". Most "Awwwards".
+*/
+:root{
+  --bg:#f3f1ec; --card:#e9e6df; --ink:#121211; --muted:#6a675f; --faint:#9a968c; --line:#d6d2c8;
+  --serif:"Instrument Serif",Georgia,serif; --sans:Geist,system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+body{font-family:var(--sans);font-size:1rem;line-height:1.6;font-weight:350;overflow-x:hidden}
+.pad{padding-left:4vw;padding-right:4vw}
+.serif{font-family:var(--serif);font-weight:400}
+.k{font:450 .72rem/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.02em}
+
+/* Header */
+.hd{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding-top:1.4rem;padding-bottom:1.4rem;mix-blend-mode:difference;color:#f3f1ec}
+.hd a{color:inherit;text-decoration:none}
+.logo{font-family:var(--serif);font-size:1.6rem;letter-spacing:-.01em}
+.logo i{font-style:italic}
+.hd nav{display:flex;gap:2.2rem;align-items:center;font-size:.9rem}
+.hd nav a{position:relative;overflow:hidden;display:inline-block;height:1.3em;line-height:1.3em}
+.hd nav a span{display:block;transition:transform .6s var(--ease)}
+.hd nav a span::after{content:attr(data-t);display:block}
+.hd nav a:hover span{transform:translateY(-50%)}
+.hd nav a.active{text-decoration:underline;text-underline-offset:.3em}
+.hd .pill{border:1px solid currentColor;border-radius:999px;padding:0 1rem;height:2.3rem;line-height:2.3rem}
+.hd .pill span{line-height:2.3rem}
+
+/* Cursor */
+.cur{position:fixed;left:0;top:0;z-index:60;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--ink);pointer-events:none;display:grid;place-items:center;color:var(--bg);font:500 .72rem/1 var(--sans);transition:width .5s var(--ease),height .5s var(--ease),margin .5s var(--ease),opacity .3s;opacity:0}
+.cur span{opacity:0;transition:opacity .3s}
+.cur.big{width:84px;height:84px;margin:-42px 0 0 -42px}
+.cur.big span{opacity:1}
+@media (hover:hover) and (pointer:fine){ .cur.live{opacity:1} }
+
+/* Hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:4vw}
+.hero h1{font-size:clamp(4rem,19vw,22rem);line-height:.82;letter-spacing:-.045em;will-change:transform}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .22em 0;margin-bottom:-.14em}
+.hero h1 .w > span{display:inline-block;transform:translateY(110%) rotate(4deg);transform-origin:left bottom;transition:transform 1.5s var(--ease) calc(var(--d)*120ms + 200ms)}
+.hero h1.in .w > span{transform:none}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4vw;margin-top:3.5vw;align-items:end}
+.hero-grid p{margin:0;max-width:26rem;font-size:1.02rem;color:var(--muted)}
+.scroll-cue{justify-self:end;display:flex;align-items:center;gap:.8rem}
+.scroll-cue i{display:block;width:1px;height:3rem;background:var(--ink);transform-origin:top;animation:cue 2.4s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}50.1%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* Marquee */
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:1.6rem 0;white-space:nowrap}
+.marquee-in{display:inline-flex;animation:mq 40s linear infinite}
+.marquee span{font-family:var(--serif);font-size:clamp(2.4rem,5vw,4.5rem);line-height:1;padding:0 1.6rem}
+.marquee span:nth-child(even){font-style:italic;color:var(--faint)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* Rail */
+.sec{padding-top:9rem}
+.sec-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:2.5rem;gap:2rem}
+.sec-head h2{font-size:clamp(2.6rem,6vw,5.5rem);line-height:.95}
+.sec-head h2 i{color:var(--faint)}
+.rail{display:flex;gap:1.6vw;overflow-x:auto;scrollbar-width:none;cursor:grab;padding-bottom:1rem;scroll-snap-type:x proximity}
+.rail::-webkit-scrollbar{display:none}
+.rail.drag{cursor:grabbing;scroll-snap-type:none}
+.rail.drag a{pointer-events:none}
+.tile{flex:0 0 clamp(16rem,28vw,26rem);text-decoration:none;scroll-snap-align:start;user-select:none}
+.tile .ph{aspect-ratio:4/5;border-radius:2px}
+.tile .ph::before,.work .ph::before{transition:transform 1.6s var(--ease)}
+.tile:hover .ph::before,.work:hover .ph::before{transform:scale(1.1)}
+.tile .ph,.work .ph{transition:clip-path 1s var(--ease);clip-path:inset(0)}
+.tile:hover .ph,.work:hover .ph{clip-path:inset(3%)}
+.tile-meta{display:flex;justify-content:space-between;margin:1.1rem 0 .5rem}
+.tile h3{font-size:clamp(1.6rem,2.3vw,2.2rem);line-height:1.02}
+.tile p{margin:.6rem 0 0;color:var(--muted);font-size:.92rem;max-width:22rem}
+.progress{height:1px;background:var(--line);margin-top:2rem;position:relative}
+.progress i{position:absolute;inset:0 auto 0 0;width:20%;background:var(--ink);transition:width .2s}
+
+/* Statement */
+.statement{padding-top:10rem;padding-bottom:2rem}
+.statement p{font-family:var(--serif);font-size:clamp(2rem,4.4vw,4.2rem);line-height:1.05;letter-spacing:-.025em;margin:0;max-width:72rem}
+.statement p .wd{opacity:.14;transition:opacity .4s}
+.statement p .wd.on{opacity:1}
+.cta{display:flex;gap:1rem;margin-top:3rem}
+
+/* Works (hub) */
+.page-hd{padding-top:11rem}
+.page-hd h1{font-size:clamp(4rem,14vw,14rem);line-height:.85;letter-spacing:-.045em}
+.page-hd h1 i{color:var(--faint)}
+.filters{display:flex;flex-wrap:wrap;gap:1.6rem;margin:3rem 0 4rem;border-top:1px solid var(--line);padding-top:1.4rem}
+.filters button{background:none;border:0;padding:0;font:400 .95rem/1 var(--sans);color:var(--faint);transition:color .3s}
+.filters button sup{font-size:.62rem}
+.filters button:hover,.filters button[aria-pressed=true]{color:var(--ink)}
+.filters button[aria-pressed=true]{font-family:var(--serif);font-style:italic;font-size:1.3rem}
+.works{display:grid;grid-template-columns:repeat(12,1fr);column-gap:1.6vw;row-gap:5rem;align-items:start}
+.work{text-decoration:none;grid-column:span 4}
+.work:nth-child(6n+1){grid-column:span 7}
+.work:nth-child(6n+2){grid-column:9 / span 4;margin-top:8rem}
+.work:nth-child(6n+4){grid-column:2 / span 4}
+.work:nth-child(6n+5){grid-column:span 6}
+.work .ph{aspect-ratio:4/3}
+.work:nth-child(6n+2) .ph,.work:nth-child(6n+4) .ph{aspect-ratio:3/4}
+.work h3{font-size:clamp(1.7rem,2.5vw,2.5rem);line-height:1;margin-top:.5rem}
+
+/* Piece */
+.piece-hd{padding-top:11rem}
+.piece-hd h1{font-size:clamp(3rem,8vw,8rem);line-height:.9;letter-spacing:-.04em;max-width:16ch}
+.piece-meta{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:3rem;margin:3rem 0;border-top:1px solid var(--line);padding-top:1.2rem}
+.piece-meta div{display:flex;flex-direction:column;gap:.5rem}
+.piece .ph{aspect-ratio:21/9}
+.prose{max-width:40rem;margin:5rem auto 0}
+.prose .dek{font-family:var(--serif);font-size:2rem;line-height:1.15;margin:0 0 2.5rem;letter-spacing:-.015em}
+.prose p{font-size:1.1rem;line-height:1.8;margin:0 0 1.3em;color:#2b2a27}
+
+/* About */
+.about{padding-top:11rem;display:grid;grid-template-columns:1fr 1fr;gap:4vw}
+.about h1{font-size:clamp(3.5rem,9vw,9rem);line-height:.85;letter-spacing:-.04em}
+.about .body p{font-family:var(--serif);font-size:clamp(1.5rem,2.2vw,2rem);line-height:1.2;margin:0 0 1.2rem}
+.about dl{margin:3rem 0 0;display:grid;grid-template-columns:auto 1fr;gap:.8rem 2rem;border-top:1px solid var(--line);padding-top:1.4rem}
+.about dt{color:var(--faint)}.about dd{margin:0}
+
+/* Submit */
+.submit{padding-top:11rem}
+.submit h1{font-size:clamp(3.5rem,11vw,11rem);line-height:.85;letter-spacing:-.045em}
+.submit .sub-options{grid-template-columns:1fr 1.6fr;gap:4vw;margin-top:5rem;border-top:1px solid var(--line);padding-top:2.5rem}
+.submit .sub-option h3{font-size:2.3rem}
+.sub-form h3{margin-bottom:1.8rem}
+.sub-form input,.sub-form select,.sub-form textarea{font-family:var(--sans);font-size:1rem}
+
+/* Page change: blur fade */
+#app{transition:opacity .5s var(--ease),filter .5s var(--ease)}
+.is-leaving #app{opacity:0;filter:blur(8px);transform:none}
+
+footer{margin-top:10rem;padding-bottom:5.5rem}
+footer .big{font-family:var(--serif);font-size:clamp(3rem,17vw,19rem);line-height:.8;letter-spacing:-.05em;border-top:1px solid var(--line);padding-top:2rem;white-space:nowrap;overflow:hidden}
+footer .big i{color:var(--faint)}
+footer .row{display:flex;justify-content:space-between;margin-top:1.6rem;flex-wrap:wrap;gap:1rem}
+
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr}.scroll-cue{justify-self:start}
+  .works{grid-template-columns:1fr;row-gap:3rem}.work{grid-column:auto!important;margin-top:0!important}
+  .about{grid-template-columns:1fr}.submit .sub-options{grid-template-columns:1fr}
+  .piece-meta{grid-template-columns:1fr 1fr;gap:1.5rem}
+  .hd nav{gap:1.1rem}
+}
+</style>
+</head>
+<body data-concept="3">
+<a class="skip" href="#app">Skip to content</a>
+<div class="cur" aria-hidden="true"><span>Read</span></div>
+<header class="hd pad">
+  <a class="logo" href="#/">The <i>Exchange</i></a>
+  <nav aria-label="Main">
+    <a href="#/hub" data-nav="hub"><span data-t="Works">Works</span></a>
+    <a href="#/about" data-nav="about"><span data-t="About">About</span></a>
+    <a class="pill" href="#/submit" data-nav="submit"><span data-t="Submit ↗">Submit ↗</span></a>
+  </nav>
+</header>
+
+<main id="app" tabindex="-1"></main>
+
+<footer class="pad">
+  <div class="big">The <i>Exchange</i></div>
+  <div class="row k"><span>IBA · University of Dhaka</span><span>Design concept · Sample content</span><a href="#/submit" style="color:inherit">Submit your work ↗</a></div>
+</footer>
+
+<script src="../../assets/content.js"></script>
+<script src="../../assets/core.js"></script>
+<script>
+const { esc, date, byline, ph, items, data, reduce } = EX;
+
+const words = (s) => s.split(" ").map((w, i) => `<span class="w"><span style="--d:${i}">${w}</span></span>`).join(" ");
+const formats = ["Essays", "Interviews", "Film", "Podcasts", "Photographs", "Letters", "Opinion"];
+
+EX.router({
+  home: () => `
+    <section class="hero pad">
+      <h1 data-reveal id="heroT">${words("The")} <i>${words("Exchange")}</i></h1>
+      <div class="hero-grid">
+        <p class="k">Issue ${data.issue.number} — ${esc(data.issue.season)}</p>
+        <p data-reveal>${esc(data.tagline)} Essays, film, conversation and photographs.</p>
+        <span class="scroll-cue k">Scroll <i></i></span>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div class="marquee-in">${[...formats, ...formats].map((f) => `<span>${f}</span>`).join("")}</div></div>
+
+    <section class="sec pad">
+      <div class="sec-head"><h2 data-reveal>Issue one, <i>in brief</i></h2><span class="k" data-reveal>Drag &rarr;</span></div>
+      <div class="rail" id="rail">
+        ${items.map((i) => `
+          <a class="tile" href="#/piece/${i.id}" data-cursor draggable="false">
+            ${ph(i)}
+            <div class="tile-meta k"><span>${esc(i.type)}</span><span>${esc(i.length)}</span></div>
+            <h3>${esc(i.title)}</h3>
+            <p>${byline(i)}</p>
+          </a>`).join("")}
+      </div>
+      <div class="progress"><i id="prog"></i></div>
+    </section>
+
+    <section class="statement pad">
+      <p id="stmt">${esc(data.intro).split(" ").map((w) => `<span class="wd">${w}</span>`).join(" ")}</p>
+      <div class="cta" data-reveal><a class="btn" href="#/hub">See all works</a><a class="btn" style="background:transparent;color:var(--ink)" href="#/submit">Submit</a></div>
+    </section>`,
+
+  hub: () => `
+    <section class="page-hd pad">
+      <p class="k" data-reveal>Everything, in one place</p>
+      <h1 data-reveal>The <i>Works</i></h1>
+      ${EX.filters()}
+      <div class="works">
+        ${items.map((i) => `
+          <a class="work" href="#/piece/${i.id}" data-type="${esc(i.type)}" data-reveal data-cursor>
+            ${ph(i)}
+            <div class="tile-meta k" style="display:flex;justify-content:space-between;margin:1rem 0 .4rem"><span>${esc(i.type)}</span><span>${date(i.date)}</span></div>
+            <h3>${esc(i.title)}</h3>
+            <p class="k" style="margin-top:.8rem;text-transform:none;letter-spacing:0;font-size:.9rem">${byline(i)}</p>
+          </a>`).join("")}
+      </div>
+    </section>`,
+
+  piece: (id) => {
+    const i = EX.byId(id) || items[0];
+    return `
+    <article class="piece pad">
+      <div class="piece-hd">
+        <p class="k" data-reveal>${esc(i.type)}</p>
+        <h1 data-reveal style="margin-top:1.4rem">${esc(i.title)}</h1>
+      </div>
+      <div class="piece-meta" data-reveal>
+        <div><span class="k">By</span><span>${byline(i)}</span></div>
+        <div><span class="k">Published</span><span>${date(i.date)}</span></div>
+        <div><span class="k">Length</span><span>${esc(i.length)}</span></div>
+        <div><span class="k">Issue</span><span>No. ${data.issue.number}</span></div>
+      </div>
+      <div data-reveal>${ph(i)}</div>
+      <div class="prose">
+        <p class="dek" data-reveal>${esc(i.dek)}</p>
+        ${data.sampleBody.map((p) => `<p data-reveal>${esc(p)}</p>`).join("")}
+        <p style="margin-top:3rem"><a class="k" href="#/hub" style="color:var(--ink)">&larr; All works</a></p>
+      </div>
+    </article>`;
+  },
+
+  about: () => `
+    <section class="about pad">
+      <h1 data-reveal>About</h1>
+      <div class="body">
+        ${data.about.map((p) => `<p data-reveal>${esc(p)}</p>`).join("")}
+        <dl data-reveal>
+          ${data.editors.map((e) => `<dt>${esc(e.role)}</dt><dd>${esc(e.name)}</dd>`).join("")}
+          <dt>Contact</dt><dd><a href="mailto:${esc(data.contact)}">${esc(data.contact)}</a></dd>
+        </dl>
+      </div>
+    </section>`,
+
+  submit: () => `
+    <section class="submit pad">
+      <p class="k" data-reveal>Open call — students &amp; alumni</p>
+      <h1 data-reveal style="margin-top:1rem">Make an <i>offer.</i></h1>
+      <div data-reveal>${EX.submitBody()}</div>
+    </section>`
+}, {
+  outMs: 450,
+  after: (name, app) => {
+    // Hero: gentle parallax as you scroll
+    // Rail: drag to scroll + progress line
+    const rail = app.querySelector("#rail");
+    if (rail) {
+      let down = false, sx = 0, sl = 0, moved = 0;
+      rail.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") return; down = true; moved = 0; sx = e.clientX; sl = rail.scrollLeft; });
+      addEventListener("pointermove", (e) => { if (!down) return; const dx = e.clientX - sx; moved = Math.abs(dx); if (moved > 4) rail.classList.add("drag"); rail.scrollLeft = sl - dx; });
+      addEventListener("pointerup", () => { down = false; setTimeout(() => rail.classList.remove("drag"), 0); });
+      const prog = app.querySelector("#prog");
+      const upd = () => { const max = rail.scrollWidth - rail.clientWidth; prog.style.width = (20 + 80 * (max ? rail.scrollLeft / max : 0)) + "%"; };
+      rail.addEventListener("scroll", upd, { passive: true }); upd();
+    }
+    // Statement: words light up as you scroll past
+    const stmt = app.querySelector("#stmt");
+    if (stmt) {
+      const ws = [...stmt.querySelectorAll(".wd")];
+      const upd = () => {
+        const r = stmt.getBoundingClientRect(), vh = innerHeight;
+        const p = Math.min(1, Math.max(0, (vh * .85 - r.top) / (r.height + vh * .35)));
+        const n = reduce ? ws.length : Math.round(p * ws.length);
+        ws.forEach((w, k) => w.classList.toggle("on", k < n));
+      };
+      addEventListener("scroll", upd, { passive: true }); upd();
+    }
+  }
+});
+
+// Hero parallax
+addEventListener("scroll", () => {
+  const h = document.getElementById("heroT");
+  if (h && !reduce) h.style.transform = `translateY(${scrollY * -0.18}px)`;
+}, { passive: true });
+
+// Custom cursor that grows over pieces
+const cur = document.querySelector(".cur");
+let cx = 0, cy = 0, tx = 0, ty = 0;
+addEventListener("pointermove", (e) => {
+  tx = e.clientX; ty = e.clientY; cur.classList.add("live");
+  cur.classList.toggle("big", !!e.target.closest("[data-cursor]"));
+  cur.querySelector("span").textContent = e.target.closest(".rail") ? "Drag" : "Read";
+});
+(function loop() {
+  cx += (tx - cx) * .2; cy += (ty - cy) * .2;
+  cur.style.transform = `translate(${cx}px,${cy}px)`;
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

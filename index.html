@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Exchange · Website concepts</title>
+<meta name="description" content="Five design concepts for The Exchange, the IBA community magazine.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300..600;1,8..60,300..500&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Instrument+Serif:ital@0;1&family=EB+Garamond:ital@0;1&family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+:root{
+  --bg:#f5f4ee; --card:#efede5; --ink:#141413; --muted:#5e5d59; --faint:#87867f; --line:#d1cfc5;
+  --serif:"Source Serif 4",Georgia,serif; --sans:Inter,system-ui,sans-serif; --ease:cubic-bezier(.2,.7,.2,1);
+}
+body{font-size:1.125rem;line-height:1.75;font-weight:380}
+.wrap{width:88%;max-width:68rem;margin:0 auto}
+.k{font:500 .7rem/1 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--faint)}
+header{padding:7rem 0 4rem}
+h1{font-weight:340;font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.04;letter-spacing:-.025em;margin:1.4rem 0 0}
+h1 i{font-weight:300}
+.lede{max-width:38rem;color:var(--muted);margin:2rem 0 0;font-size:1.2rem;line-height:1.6}
+
+.concepts{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.concepts a{display:grid;grid-template-columns:3rem 11rem 1fr 2rem;gap:2rem;align-items:center;padding:2rem 0;border-bottom:1px solid var(--line);text-decoration:none;position:relative;transition:padding .6s var(--ease)}
+.concepts a::before{content:"";position:absolute;inset:0;background:var(--card);transform:scaleY(0);transform-origin:bottom;transition:transform .55s var(--ease);z-index:-1;border-radius:.4rem}
+.concepts li{position:relative;z-index:0}
+.concepts a:hover{padding-left:1.2rem;padding-right:1.2rem}
+.concepts a:hover::before{transform:scaleY(1)}
+.concepts .n{font:500 .8rem/1 var(--sans);color:var(--faint)}
+.spec{height:7rem;border-radius:.35rem;display:flex;align-items:flex-end;padding:.8rem 1rem;font-size:3.4rem;line-height:1;overflow:hidden;transition:transform .7s var(--ease)}
+.concepts a:hover .spec{transform:scale(1.04)}
+.concepts h2{font-weight:400;font-size:1.7rem;line-height:1.1;margin:0 0 .4rem;letter-spacing:-.015em}
+.concepts p{margin:0;color:var(--muted);font-size:1rem;line-height:1.55;max-width:34rem}
+.concepts .tags{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:.8rem}
+.concepts .arr{font-family:var(--sans);color:var(--faint);transition:transform .5s var(--ease),color .3s}
+.concepts a:hover .arr{transform:translateX(.35rem);color:var(--ink)}
+
+section{padding-top:6rem}
+h3{font-weight:400;font-size:1.6rem;margin:0 0 1.4rem;letter-spacing:-.015em}
+.names{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem}
+.names div{background:var(--card);border-radius:.4rem;padding:1.3rem 1.2rem}
+.names b{display:block;font-weight:400;font-size:1.45rem;margin-bottom:.4rem}
+.names span{font-size:.92rem;color:var(--muted);line-height:1.5;display:block}
+.names .rec{background:var(--ink);color:var(--bg)}
+.names .rec span{color:#b0aea5}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem}
+.notes p{margin:.5rem 0 0;color:var(--muted);font-size:1rem;line-height:1.6}
+footer{margin-top:7rem;border-top:1px solid var(--line);padding:2rem 0 4rem;color:var(--faint);font-size:.95rem}
+@media (max-width:860px){
+  .concepts a{grid-template-columns:1fr;gap:1rem}.concepts .n,.concepts .arr{display:none}
+  .names{grid-template-columns:1fr 1fr}.notes{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <p class="k" data-reveal>Website proposal · IBA, University of Dhaka</p>
+  <h1 data-reveal>The Exchange, <i>five ways.</i></h1>
+  <p class="lede" data-reveal>Five design concepts for the magazine's home on the web. Each one has a front page, a home for every piece we publish, a reading page, an About page and a Submit page. All of them use the same sample content, so you can compare them side by side.</p>
+</header>
+
+<main class="wrap">
+  <ol class="concepts">
+    <li data-reveal><a href="designs/01-folio/">
+      <span class="n">01</span>
+      <div class="spec" style="background:#efede5;font-family:'Source Serif 4';font-weight:340">Aa</div>
+      <div><h2>Folio</h2><p>Closest to the essay sites we admired. Ivory page, one refined serif, a narrow reading column, soft cards, and underlined links. Calm and timeless.</p>
+        <div class="tags k"><span>Source Serif + Inter</span><span>Hub: “The Ledger”</span></div></div>
+      <span class="arr">&rarr;</span></a></li>
+    <li data-reveal><a href="designs/02-broadsheet/">
+      <span class="n">02</span>
+      <div class="spec" style="background:#ece8de;font-family:Newsreader;font-weight:340;font-style:italic">Aa</div>
+      <div><h2>Broadsheet</h2><p>A quiet newspaper. Centred masthead with letters that rise into place, column rules that draw themselves, and a slow ticker of recent pieces.</p>
+        <div class="tags k"><span>Newsreader + Inter Tight</span><span>Hub: “Contents”</span></div></div>
+      <span class="arr">&rarr;</span></a></li>
+    <li data-reveal><a href="designs/03-gallery/">
+      <span class="n">03</span>
+      <div class="spec" style="background:#121211;color:#f3f1ec;font-family:'Instrument Serif';font-style:italic">Aa</div>
+      <div><h2>Gallery</h2><p>The most expressive. Oversized italic type, a draggable rail of work, a scrolling marquee, words that light up as you read, and a cursor that says “Read”.</p>
+        <div class="tags k"><span>Instrument Serif + Geist</span><span>Hub: “The Works”</span></div></div>
+      <span class="arr">&rarr;</span></a></li>
+    <li data-reveal><a href="designs/04-index/">
+      <span class="n">04</span>
+      <div class="spec" style="background:#e8e6df;font-family:'EB Garamond'">Aa</div>
+      <div><h2>Index</h2><p>Swiss and orderly. Everything in one numbered list, with a preview that follows your cursor, sorting and filters, and a live Dhaka clock.</p>
+        <div class="tags k"><span>EB Garamond + Hanken Grotesk</span><span>Hub: “Index”</span></div></div>
+      <span class="arr">&rarr;</span></a></li>
+    <li data-reveal><a href="designs/05-quarterly/">
+      <span class="n">05</span>
+      <div class="spec" style="background:#6e2a25;color:#f6f3ec;font-family:Fraunces;font-weight:320">Aa</div>
+      <div><h2>Quarterly</h2><p>A bound journal on screen. A fixed cover on the left changes as you browse, pages scroll on the right, and an ink curtain falls between pages.</p>
+        <div class="tags k"><span>Fraunces + Manrope</span><span>Hub: “Holdings”</span></div></div>
+      <span class="arr">&rarr;</span></a></li>
+  </ol>
+
+  <section>
+    <h3 data-reveal>What to call the collection</h3>
+    <div class="names">
+      <div class="rec" data-reveal><b>The Ledger</b><span>Recommended. A business word for the record of every exchange. Covers every format.</span></div>
+      <div data-reveal><b>Holdings</b><span>What an institution keeps. Library and finance at once.</span></div>
+      <div data-reveal><b>Contents</b><span>Plain and editorial. Familiar from print.</span></div>
+      <div data-reveal><b>The Works</b><span>Warm, and fits film and photography.</span></div>
+      <div data-reveal><b>Index</b><span>Precise and modern. Best with a list layout.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h3 data-reveal>How it works</h3>
+    <div class="notes">
+      <div data-reveal><p class="k">Submissions</p><p>Each Submit page offers both routes: a Google Form link, or a form on the site. We can keep one or both. Neither sends anything yet.</p></div>
+      <div data-reveal><p class="k">Editing</p><p>All the words live in one file. Add a piece there and it appears on every page. No coding needed for new issues.</p></div>
+      <div data-reveal><p class="k">Hosting</p><p>A plain website with no server or database. It can be hosted free on GitHub Pages, with our own domain later.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">The Exchange · Design concepts · All content is sample text and placeholder imagery.</div></footer>
+<script>
+  document.querySelectorAll("[data-reveal]").forEach((e, n) => e.style.setProperty("--i", n % 6));
+  const io = new IntersectionObserver((es) => es.forEach((en) => en.isIntersecting && (en.target.classList.add("in"), io.unobserve(en.target))), { threshold: .08 });
+  document.querySelectorAll("[data-reveal]").forEach((e) => matchMedia("(prefers-reduced-motion: reduce)").matches ? e.classList.add("in") : io.observe(e));
+</script>
+</body>
+</html>

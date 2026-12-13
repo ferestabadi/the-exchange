@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Exchange · Concept 2: Broadsheet</title>
+<meta name="description" content="The Exchange, a magazine of the IBA community at the University of Dhaka.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/base.css">
+<style>
+/*
+  CONCEPT 2 — BROADSHEET
+  A quiet newspaper: centred masthead, column rules, a ticker
+  of recent pieces, and a table of contents for everything.
+*/
+:root{
+  --bg:#f4f1ea; --card:#ece8de; --ink:#1a1917; --muted:#5f5b53; --faint:#8e897e; --line:#cfc9bb;
+  --serif:Newsreader,Georgia,serif; --sans:"Inter Tight",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1); --btn-radius:0;
+}
+body{font-size:1.1rem;line-height:1.7}
+.wrap{width:92%;max-width:80rem;margin:0 auto}
+.k{font:500 .68rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+h1,h2,h3{font-weight:400;margin:0;letter-spacing:-.015em}
+
+/* Rules that draw themselves */
+.rule{height:1px;background:var(--ink);transform-origin:left;animation:draw 1.4s var(--ease) both}
+.rule.thin{background:var(--line)}
+.rule.double{height:4px;background:none;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+@keyframes draw{from{transform:scaleX(0)}}
+
+/* Masthead */
+.mast{padding-top:1.2rem}
+.mast-info{display:flex;justify-content:space-between;align-items:center;padding:.8rem 0}
+.mast-title{text-align:center;padding:1.6rem 0 1.4rem;text-decoration:none;display:block}
+.mast-title h1{font-size:clamp(3.2rem,11vw,9.5rem);line-height:.9;letter-spacing:-.045em;font-weight:340}
+.mast-title h1 .l{display:inline-block;animation:rise 1.3s var(--ease) both;animation-delay:calc(var(--i)*45ms + 150ms)}
+.mast-title h1 .sp{display:inline-block;width:.22em}
+@keyframes rise{from{opacity:0;transform:translateY(.35em)}}
+.mast-sub{text-align:center;font-style:italic;color:var(--muted);margin:-.4rem 0 1.2rem;font-size:1.05rem;animation:fade 1.4s .7s both}
+@keyframes fade{from{opacity:0}}
+.mast nav{display:flex;justify-content:center;gap:2.6rem;padding:.9rem 0}
+.mast nav a{font:500 .78rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--muted);transition:color .3s;position:relative}
+.mast nav a:hover,.mast nav a.active{color:var(--ink)}
+.mast nav a.active::before{content:"";position:absolute;left:50%;top:-.9rem;width:5px;height:5px;border-radius:50%;background:var(--ink);transform:translate(-50%,-50%)}
+
+/* Ticker */
+.ticker{overflow:hidden;white-space:nowrap;padding:.75rem 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ticker-in{display:inline-flex;gap:3rem;animation:tick 60s linear infinite;padding-left:3rem}
+.ticker:hover .ticker-in{animation-play-state:paused}
+.ticker a{text-decoration:none;font-style:italic;color:var(--muted);transition:color .3s}
+.ticker a:hover{color:var(--ink)}
+.ticker a b{font:500 .62rem/1 var(--sans);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-right:.7em;vertical-align:.15em}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* Front page */
+.front{display:grid;grid-template-columns:1.7fr 1fr;gap:0;padding-top:2.5rem}
+.lead{padding-right:2.5rem;border-right:1px solid var(--line);text-decoration:none;display:block}
+.lead .ph{aspect-ratio:16/10}
+.lead .ph::before,.mini .ph::before{transition:transform 1.4s var(--ease)}
+.lead:hover .ph::before,.mini:hover .ph::before{transform:scale(1.06)}
+.lead h2{font-size:clamp(2.2rem,4.2vw,3.6rem);line-height:1.04;letter-spacing:-.03em;margin:1.4rem 0 .8rem;font-weight:360}
+.lead p:not(.k){font-size:1.2rem;color:var(--muted);margin:0 0 1rem;max-width:38rem}
+.by{font-size:.95rem;font-style:italic;color:var(--faint)}
+.side{padding-left:2.5rem}
+.side a{display:grid;grid-template-columns:2.2rem 1fr;gap:.6rem;padding:1.4rem 0;border-bottom:1px solid var(--line);text-decoration:none}
+.side a:first-of-type{padding-top:0}
+.side .n{font-size:1.7rem;line-height:1;color:var(--faint);font-weight:300}
+.side h3{font-size:1.35rem;line-height:1.18;margin:.5rem 0 .4rem;transition:color .3s}
+.side a:hover h3{color:var(--muted)}
+.side p{margin:0;font-size:.98rem;color:var(--muted);line-height:1.5}
+
+.row-head{display:flex;justify-content:space-between;align-items:baseline;padding:4.5rem 0 1rem}
+.row-head h2{font-size:1.9rem;font-style:italic;font-weight:360}
+.row-head a{font:500 .72rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.row-head a:hover{color:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(4,1fr)}
+.mini{padding:1.6rem 1.5rem 1.8rem;border-right:1px solid var(--line);text-decoration:none;display:block}
+.mini:first-child{padding-left:0}
+.mini:last-child{border-right:0;padding-right:0}
+.mini .ph{aspect-ratio:1/1;margin-bottom:1.1rem}
+.mini h3{font-size:1.25rem;line-height:1.2;margin:.6rem 0 .5rem}
+.mini p{margin:0;font-size:.95rem;color:var(--muted);line-height:1.5}
+
+.quote{text-align:center;padding:6rem 0 2rem}
+.quote blockquote{margin:0 auto;max-width:52rem;font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.22;font-style:italic;font-weight:320;letter-spacing:-.02em}
+.quote cite{display:block;margin-top:1.6rem;font-style:normal}
+
+/* Contents (hub) */
+.page-title{text-align:center;padding:4rem 0 1rem}
+.page-title h1{font-size:clamp(2.8rem,6vw,5rem);line-height:1;letter-spacing:-.035em;font-weight:340}
+.page-title p{color:var(--muted);font-style:italic;max-width:34rem;margin:1rem auto 0}
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem 0;margin:2.2rem 0 0;padding:1rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.filters button{background:none;border:0;padding:.3rem .9rem;font:500 .72rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);transition:color .3s;position:relative}
+.filters button+button::before{content:"/";position:absolute;left:-.2rem;color:var(--line)}
+.filters button sup{font-size:.6rem;margin-left:.2em}
+.filters button:hover,.filters button[aria-pressed=true]{color:var(--ink)}
+.toc{list-style:none;padding:0;margin:0}
+.toc li a{display:grid;grid-template-columns:7rem 1fr 13rem 7rem;gap:1.5rem;align-items:baseline;padding:1.5rem 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .5s var(--ease),background .5s}
+.toc li a:hover{padding-left:1rem;padding-right:1rem;background:var(--card)}
+.toc h3{font-size:1.55rem;line-height:1.2}
+.toc p{margin:.35rem 0 0;color:var(--muted);font-size:1rem;line-height:1.5}
+.toc .by{font-size:.95rem}
+.toc .d{text-align:right}
+
+/* Article */
+.article{max-width:44rem;margin:0 auto;padding:4rem 0 0}
+.article header{text-align:center}
+.article h1{font-size:clamp(2.4rem,5vw,3.8rem);line-height:1.04;letter-spacing:-.032em;font-weight:350;margin:1.2rem 0}
+.article .dek{font-size:1.3rem;font-style:italic;color:var(--muted);line-height:1.45;margin:0}
+.article .byl{display:flex;justify-content:center;gap:1.5rem;margin:2rem 0 0;padding:1rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.article .ph{aspect-ratio:16/9;margin:2.5rem 0}
+.prose p{margin:0 0 1.2em;font-size:1.18rem;line-height:1.75}
+.prose p:first-child::first-letter{float:left;font-size:4.6em;line-height:.8;padding:.05em .09em 0 0;font-weight:340}
+.end{display:block;text-align:center;margin:2.5rem 0 0;color:var(--faint)}
+
+/* About / submit */
+.colophon{max-width:40rem;margin:0 auto;text-align:center;padding:4rem 0 0}
+.colophon h1{font-size:clamp(2.4rem,5vw,3.6rem);letter-spacing:-.03em;font-weight:340;margin:1rem 0 2rem}
+.colophon p{font-size:1.2rem;margin:0 0 1rem}
+.colophon .people{margin-top:3rem;padding-top:2rem;border-top:1px solid var(--line);display:grid;gap:1rem}
+.colophon .people div{display:flex;flex-direction:column;gap:.4rem}
+.colophon a{color:var(--ink)}
+.submit-wrap{padding:4rem 0 0}
+.submit-wrap .sub-options{grid-template-columns:1fr 1.5fr;gap:0}
+.submit-wrap .sub-option{padding:0 2.5rem}
+.submit-wrap .sub-option:first-child{padding-left:0;border-right:1px solid var(--line)}
+.sub-form h3{margin-bottom:1.8rem}
+
+footer{margin-top:7rem;padding:0 0 5.5rem}
+footer .in{display:flex;justify-content:space-between;padding-top:1.2rem;flex-wrap:wrap;gap:1rem}
+
+@media (max-width:960px){
+  .front{grid-template-columns:1fr}.lead{padding:0 0 2rem;border:0}.side{padding:0}
+  .cols{grid-template-columns:1fr 1fr}.mini:nth-child(2){border-right:0;padding-right:0}.mini:nth-child(3){padding-left:0}
+  .toc li a{grid-template-columns:1fr;gap:.4rem}.toc .d{text-align:left}
+  .submit-wrap .sub-options{grid-template-columns:1fr;gap:3rem}.submit-wrap .sub-option{padding:0!important;border:0!important}
+}
+@media (max-width:600px){
+  .cols{grid-template-columns:1fr}.mini{padding:1.5rem 0!important;border-right:0;border-bottom:1px solid var(--line)}
+  .mast nav{gap:1.4rem}.mast-info .hide-s{display:none}
+}
+</style>
+</head>
+<body data-concept="2">
+<a class="skip" href="#app">Skip to content</a>
+<header class="mast wrap">
+  <div class="rule"></div>
+  <div class="mast-info k">
+    <span>Vol. I · No. <span id="no"></span></span>
+    <span class="hide-s">Institute of Business Administration · University of Dhaka</span>
+    <span id="season"></span>
+  </div>
+  <div class="rule thin"></div>
+  <a class="mast-title" href="#/" aria-label="The Exchange, home"><h1 id="mast" aria-hidden="true"></h1></a>
+  <p class="mast-sub">Ideas traded between students and alumni</p>
+  <div class="rule double"></div>
+  <nav aria-label="Main">
+    <a href="#/" data-nav="home">Front page</a>
+    <a href="#/hub" data-nav="hub">Contents</a>
+    <a href="#/about" data-nav="about">About</a>
+    <a href="#/submit" data-nav="submit">Submit</a>
+  </nav>
+  <div class="rule thin"></div>
+  <div class="ticker" aria-label="Recent pieces"><div class="ticker-in" id="ticker"></div></div>
+  <div class="rule thin"></div>
+</header>
+
+<main id="app" class="wrap" tabindex="-1"></main>
+
+<footer class="wrap">
+  <div class="rule"></div>
+  <div class="in k"><span>The Exchange · IBA, University of Dhaka</span><span>Design concept · Sample content</span></div>
+</footer>
+
+<script src="../../assets/content.js"></script>
+<script src="../../assets/core.js"></script>
+<script>
+const { esc, date, byline, ph, items, data } = EX;
+
+// Masthead letters (each rises in turn)
+let n = 0;
+document.getElementById("mast").innerHTML = data.name.split("").map((c) =>
+  c === " " ? '<span class="sp"></span>' : `<span class="l" style="--i:${n++}">${esc(c)}</span>`).join("");
+document.getElementById("no").textContent = data.issue.number;
+document.getElementById("season").textContent = data.issue.season;
+
+// Ticker (list twice so the loop is seamless)
+const tick = items.map((i) => `<a href="#/piece/${i.id}"><b>${esc(i.type)}</b>${esc(i.title)}</a>`).join("");
+document.getElementById("ticker").innerHTML = tick + tick;
+
+const lead = items[0], side = items.slice(1, 4), row = items.slice(4, 8);
+
+EX.router({
+  home: () => `
+    <div class="front">
+      <a class="lead" href="#/piece/${lead.id}" data-reveal>
+        ${ph(lead)}
+        <p class="k" style="margin-top:1.4rem">${esc(lead.type)} · ${esc(lead.length)}</p>
+        <h2>${esc(lead.title)}</h2>
+        <p>${esc(lead.dek)}</p>
+        <span class="by">${byline(lead)}</span>
+      </a>
+      <div class="side">
+        ${side.map((i, k) => `
+          <a href="#/piece/${i.id}" data-reveal>
+            <span class="n">${k + 2}</span>
+            <div><span class="k">${esc(i.type)}</span><h3>${esc(i.title)}</h3><p>${esc(i.dek)}</p></div>
+          </a>`).join("")}
+      </div>
+    </div>
+    <div class="row-head" data-reveal><h2>Also in this issue</h2><a href="#/hub">Full contents &rarr;</a></div>
+    <div class="rule thin"></div>
+    <div class="cols">
+      ${row.map((i) => `
+        <a class="mini" href="#/piece/${i.id}" data-reveal>
+          ${ph(i)}<span class="k">${esc(i.type)} · ${esc(i.length)}</span>
+          <h3>${esc(i.title)}</h3><p>${esc(i.dek)}</p>
+        </a>`).join("")}
+    </div>
+    <div class="quote" data-reveal>
+      <blockquote>“Each issue is a trade: what the classroom knows, in return for what the world has taught.”</blockquote>
+      <cite class="k">From the editors</cite>
+    </div>`,
+
+  hub: () => `
+    <div class="page-title">
+      <p class="k" data-reveal>Vol. I · Everything published</p>
+      <h1 data-reveal style="margin-top:1rem">Contents</h1>
+      <p data-reveal>Essays, interviews, films, podcasts, letters and photographs from the IBA community.</p>
+    </div>
+    ${EX.filters()}
+    <ol class="toc">
+      ${items.map((i) => `
+        <li data-type="${esc(i.type)}" data-reveal>
+          <a href="#/piece/${i.id}">
+            <span class="k">${esc(i.type)}</span>
+            <div><h3>${esc(i.title)}</h3><p>${esc(i.dek)}</p></div>
+            <span class="by">${byline(i)}</span>
+            <span class="k d">${date(i.date, "short")}</span>
+          </a>
+        </li>`).join("")}
+    </ol>`,
+
+  piece: (id) => {
+    const i = EX.byId(id) || lead;
+    return `
+    <article class="article">
+      <header>
+        <p class="k" data-reveal>${esc(i.type)} · ${date(i.date)}</p>
+        <h1 data-reveal>${esc(i.title)}</h1>
+        <p class="dek" data-reveal>${esc(i.dek)}</p>
+        <div class="byl k" data-reveal><span>${byline(i)}</span><span>${esc(i.length)}</span></div>
+      </header>
+      <div data-reveal>${ph(i)}</div>
+      <div class="prose">${data.sampleBody.map((p) => `<p data-reveal>${esc(p)}</p>`).join("")}</div>
+      <span class="end">&#9632;</span>
+      <p style="text-align:center;margin-top:2.5rem"><a class="k" href="#/hub" style="color:var(--muted)">&larr; Back to contents</a></p>
+    </article>`;
+  },
+
+  about: () => `
+    <section class="colophon">
+      <p class="k" data-reveal>Colophon</p>
+      <h1 data-reveal>About The Exchange</h1>
+      ${data.about.map((p) => `<p data-reveal>${esc(p)}</p>`).join("")}
+      <div class="people" data-reveal>
+        ${data.editors.map((e) => `<div><span class="k">${esc(e.role)}</span><span>${esc(e.name)}</span></div>`).join("")}
+        <div><span class="k">Correspondence</span><a href="mailto:${esc(data.contact)}">${esc(data.contact)}</a></div>
+      </div>
+    </section>`,
+
+  submit: () => `
+    <div class="page-title">
+      <p class="k" data-reveal>Open call · ${esc(data.issue.season)}</p>
+      <h1 data-reveal style="margin-top:1rem">Submit</h1>
+      <p data-reveal>We read everything from current students and alumni. Choose whichever route is easier.</p>
+    </div>
+    <div class="rule thin" style="margin-top:2.5rem"></div>
+    <div class="submit-wrap" data-reveal>${EX.submitBody()}</div>`
+});
+</script>
+</body>
+</html>

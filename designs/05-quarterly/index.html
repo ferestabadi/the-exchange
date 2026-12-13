@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Exchange · Concept 5: Quarterly</title>
+<meta name="description" content="The Exchange, a magazine of the IBA community at the University of Dhaka.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,50;1,9..144,300..600,50&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/base.css">
+<style>
+/*
+  CONCEPT 5 — QUARTERLY
+  A bound journal on screen: a fixed cover on the left that
+  changes as you browse, pages on the right, one oxblood accent,
+  and an ink curtain between pages.
+*/
+:root{
+  --bg:#f6f3ec; --card:#eeeae0; --ink:#1b1916; --muted:#67625a; --faint:#9b958a; --line:#d8d2c5;
+  --accent:#6e2a25;
+  --serif:Fraunces,Georgia,serif; --sans:Manrope,system-ui,sans-serif;
+  --ease:cubic-bezier(.65,0,.35,1); --soft:cubic-bezier(.2,.7,.2,1);
+  --left:42vw;
+}
+body{font-size:1.05rem;line-height:1.7;font-variation-settings:"SOFT" 50}
+.k{font:600 .66rem/1.2 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+h1,h2,h3{font-weight:360;margin:0;letter-spacing:-.02em}
+
+/* Left: the cover */
+.cover{position:fixed;inset:0 auto 0 0;width:var(--left);display:flex;flex-direction:column;padding:2rem 2.6rem;border-right:1px solid var(--line);z-index:10;background:var(--bg)}
+.cover-top{display:flex;justify-content:space-between;align-items:baseline}
+.mast{text-decoration:none;font-size:clamp(2rem,3.4vw,3.2rem);line-height:.95;letter-spacing:-.035em;font-weight:340}
+.mast i{font-weight:300;color:var(--accent)}
+.cover nav{display:flex;flex-direction:column;gap:.15rem;margin-top:2.8rem}
+.cover nav a{text-decoration:none;font-size:1.35rem;color:var(--faint);transition:color .4s,padding .6s var(--soft);display:flex;align-items:center;width:max-content}
+.cover nav a::before{content:"";width:0;height:1px;margin-right:0;background:var(--accent);transition:width .6s var(--soft),margin .6s var(--soft)}
+.cover nav a:hover,.cover nav a.active{color:var(--ink)}
+.cover nav a.active::before,.cover nav a:hover::before{width:1.6rem;margin-right:.7rem}
+.plate{margin-top:auto;position:relative;aspect-ratio:4/3.3;max-height:46vh;overflow:hidden;background:var(--card)}
+.plate .ph{position:absolute;inset:0;aspect-ratio:auto;opacity:0;transform:scale(1.06);transition:opacity .9s var(--soft),transform 1.6s var(--soft)}
+.plate .ph.on{opacity:1;transform:none}
+.plate .ph span{font-size:.62rem}
+.plate-cap{display:flex;justify-content:space-between;gap:1rem;margin-top:.9rem;min-height:1.2em}
+.plate-cap span:last-child{font-family:var(--serif);font-style:italic;font-size:.98rem;color:var(--muted);text-align:right;transition:opacity .4s}
+
+/* Right: the pages */
+#app{margin-left:var(--left);padding:2rem 3.2rem 0;min-height:100vh;transition:none;transform:none!important;opacity:1!important}
+.sec{padding-top:5rem}
+.sec:first-child{padding-top:2.4rem}
+.lede-k{display:flex;gap:1.5rem;align-items:center}
+.lede-k::after{content:"";flex:1;height:1px;background:var(--line)}
+.lede{font-size:clamp(1.6rem,2.6vw,2.4rem);line-height:1.22;letter-spacing:-.018em;margin:2rem 0 0;font-weight:320}
+.lede em{color:var(--accent)}
+
+.entry{display:grid;grid-template-columns:3.2rem 1fr auto;gap:1.2rem;align-items:baseline;padding:1.7rem 0;border-bottom:1px solid var(--line);text-decoration:none;position:relative}
+.entry:first-of-type{border-top:1px solid var(--line)}
+.entry .n{font-family:var(--serif);font-style:italic;color:var(--faint);font-size:1.05rem}
+.entry h3{font-size:clamp(1.4rem,2vw,1.85rem);line-height:1.15;transition:color .4s,transform .7s var(--soft)}
+.entry p{margin:.45rem 0 0;color:var(--muted);font-size:.98rem;line-height:1.55;max-width:34rem}
+.entry .by{display:block;margin-top:.7rem}
+.entry .arr{font-family:var(--sans);color:var(--faint);transition:transform .6s var(--soft),color .3s}
+.entry:hover h3{color:var(--accent);transform:translateX(.3rem)}
+.entry:hover .arr{transform:translateX(.3rem);color:var(--accent)}
+
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.card{text-decoration:none;display:block}
+.card .ph{aspect-ratio:1/1;margin-bottom:1rem}
+.card .ph::before{transition:transform 1.4s var(--soft)}
+.card:hover .ph::before{transform:scale(1.08)}
+.card h3{font-size:1.4rem;line-height:1.15;margin-top:.5rem}
+.more{display:inline-flex;gap:.6rem;margin-top:2rem;font:600 .72rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--accent)}
+.more span{transition:transform .5s var(--soft)}
+.more:hover span{transform:translateX(.3rem)}
+
+/* Holdings (hub) */
+.hub-title{font-size:clamp(3rem,6vw,5.6rem);line-height:.95;letter-spacing:-.04em;margin-top:1.5rem;font-weight:320}
+.hub-title i{color:var(--accent);font-weight:300}
+.filters{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;margin:2rem 0 1rem}
+.filters button{background:none;border:0;padding:.3rem 0;font:500 .9rem/1 var(--sans);color:var(--faint);position:relative;transition:color .3s}
+.filters button sup{font-size:.6rem;margin-left:.1em}
+.filters button::after{content:"";position:absolute;left:0;right:0;bottom:-.1rem;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--soft)}
+.filters button:hover,.filters button[aria-pressed=true]{color:var(--ink)}
+.filters button[aria-pressed=true]::after{transform:scaleX(1)}
+
+/* Piece */
+.piece h1{font-size:clamp(2.4rem,4.4vw,4rem);line-height:1.02;letter-spacing:-.035em;margin:1.6rem 0 0;font-weight:330}
+.piece .dek{font-style:italic;font-size:1.3rem;line-height:1.45;color:var(--muted);margin:1.2rem 0 0;font-weight:300}
+.piece .meta{display:flex;flex-wrap:wrap;gap:.6rem 2rem;margin:2rem 0 2.6rem;padding:1rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.prose{max-width:36rem}
+.prose p{font-size:1.14rem;line-height:1.8;margin:0 0 1.25em;font-weight:340}
+.prose p:first-child::first-letter{float:left;font-size:4.4em;line-height:.8;padding:.06em .1em 0 0;color:var(--accent);font-weight:300}
+
+/* About / submit */
+.about h1,.submit h1{font-size:clamp(2.6rem,5vw,4.6rem);line-height:1;letter-spacing:-.04em;margin:1.5rem 0 2rem;font-weight:320}
+.about p{font-size:1.25rem;line-height:1.55;max-width:36rem;margin:0 0 1rem;font-weight:320}
+.about dl{display:grid;grid-template-columns:11rem 1fr;gap:.7rem 1rem;margin:3rem 0 0;padding-top:1.5rem;border-top:1px solid var(--line);font-size:.98rem}
+.about dt{font:600 .66rem/1.9 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.about dd{margin:0}
+.submit .sub-options{grid-template-columns:1fr;gap:2.5rem}
+.submit .sub-option{border-top:1px solid var(--line);padding-top:1.8rem}
+.sub-form h3{margin-bottom:1.8rem}
+.btn{--btn-radius:0}
+.submit .btn{background:var(--accent);border-color:var(--accent)}
+.submit .btn:hover{background:transparent;color:var(--accent)}
+.submit .btn.is-disabled{background:transparent;color:var(--faint);border-color:var(--line)}
+
+.foot{margin-top:7rem;padding:1.4rem 0 5.5rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* Curtain between pages */
+.curtain{position:fixed;inset:0;z-index:50;background:var(--ink);transform:scaleY(0);transform-origin:top;transition:transform .7s var(--ease);display:grid;place-items:center;pointer-events:none}
+.curtain span{color:var(--bg);font-family:var(--serif);font-style:italic;font-size:2rem;font-weight:300;opacity:0;transition:opacity .3s}
+.is-leaving .curtain{transform:scaleY(1);transform-origin:bottom}
+.is-leaving .curtain span{opacity:1;transition-delay:.3s}
+
+/* Intro load */
+.cover > *{animation:in 1.2s var(--soft) both}
+.cover > *:nth-child(2){animation-delay:.12s}.cover > *:nth-child(3){animation-delay:.24s}.cover > *:nth-child(4){animation-delay:.36s}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+
+@media (max-width:900px){
+  :root{--left:0}
+  .cover{position:relative;width:auto;border-right:0;border-bottom:1px solid var(--line);padding:1.4rem 1.4rem 1.6rem}
+  .cover nav{flex-direction:row;gap:1.2rem;margin-top:1.4rem}
+  .cover nav a{font-size:1.05rem}
+  .plate,.plate-cap{display:none}
+  #app{padding:0 1.4rem}
+  .pair{grid-template-columns:1fr}
+  .entry{grid-template-columns:2rem 1fr}.entry .arr{display:none}
+}
+</style>
+</head>
+<body data-concept="5">
+<a class="skip" href="#app">Skip to content</a>
+<aside class="cover">
+  <div class="cover-top">
+    <a class="mast" href="#/">The<br><i>Exchange</i></a>
+    <span class="k" id="iss"></span>
+  </div>
+  <nav aria-label="Main">
+    <a href="#/" data-nav="home">This issue</a>
+    <a href="#/hub" data-nav="hub">Holdings</a>
+    <a href="#/about" data-nav="about">About</a>
+    <a href="#/submit" data-nav="submit">Submit</a>
+  </nav>
+  <div class="plate" id="plate" aria-hidden="true"></div>
+  <div class="plate-cap"><span class="k" id="capk">Cover</span><span id="capt"></span></div>
+</aside>
+
+<main id="app" tabindex="-1"></main>
+<div class="curtain" aria-hidden="true"><span>The Exchange</span></div>
+
+<script src="../../assets/content.js"></script>
+<script src="../../assets/core.js"></script>
+<script>
+const { esc, date, byline, ph, items, data } = EX;
+document.getElementById("iss").textContent = `No. ${data.issue.number} · ${data.issue.season}`;
+
+// Cover plate: one layer per piece, cross-fades on hover
+const plate = document.getElementById("plate"), capk = document.getElementById("capk"), capt = document.getElementById("capt");
+plate.innerHTML = items.map((i) => ph(i, "", false).replace('class="ph ', `data-id="${i.id}" class="ph `)).join("");
+const show = (id) => {
+  const i = EX.byId(id) || items[0];
+  plate.querySelectorAll(".ph").forEach((p) => p.classList.toggle("on", p.dataset.id === i.id));
+  capk.textContent = i.type; capt.textContent = i.title;
+};
+show(items[0].id);
+document.addEventListener("pointerover", (e) => { const a = e.target.closest("[data-cover]"); if (a) show(a.dataset.cover); });
+
+const entry = (i, k) => `
+  <a class="entry" href="#/piece/${i.id}" data-cover="${i.id}" data-type="${esc(i.type)}" data-reveal>
+    <span class="n">${String(k + 1).padStart(2, "0")}</span>
+    <div><span class="k">${esc(i.type)} · ${esc(i.length)}</span><h3>${esc(i.title)}</h3><p>${esc(i.dek)}</p><span class="by k" style="letter-spacing:.1em">${byline(i)}</span></div>
+    <span class="arr">&rarr;</span>
+  </a>`;
+
+const foot = `<div class="foot k"><span>The Exchange · IBA, University of Dhaka</span><span>Design concept · Sample content</span></div>`;
+
+EX.router({
+  home: () => `
+    <section class="sec">
+      <p class="k lede-k" data-reveal>From the editors</p>
+      <p class="lede" data-reveal>A magazine of the IBA community. Students and alumni write, film, record and photograph, and <em>trade what they know</em>.</p>
+    </section>
+    <section class="sec">
+      <p class="k lede-k" data-reveal>In this issue · ${esc(data.issue.title)}</p>
+      <div style="margin-top:1.6rem">${items.slice(0, 5).map(entry).join("")}</div>
+    </section>
+    <section class="sec">
+      <p class="k lede-k" data-reveal>To watch &amp; listen</p>
+      <div class="pair" style="margin-top:1.6rem">
+        ${items.filter((i) => ["Video", "Podcast"].includes(i.type)).map((i) => `
+          <a class="card" href="#/piece/${i.id}" data-cover="${i.id}" data-reveal>${ph(i)}<span class="k">${esc(i.type)} · ${esc(i.length)}</span><h3>${esc(i.title)}</h3></a>`).join("")}
+      </div>
+      <a class="more" href="#/hub">All holdings <span>&rarr;</span></a>
+    </section>
+    ${foot}`,
+
+  hub: () => `
+    <section class="sec">
+      <p class="k lede-k" data-reveal>The complete collection</p>
+      <h1 class="hub-title" data-reveal>Holdings, <i>to date</i></h1>
+      ${EX.filters()}
+      <div>${items.map(entry).join("")}</div>
+    </section>
+    ${foot}`,
+
+  piece: (id) => {
+    const i = EX.byId(id) || items[0];
+    setTimeout(() => show(i.id), 0);
+    return `
+    <article class="sec piece">
+      <p class="k lede-k" data-reveal>${esc(i.type)}</p>
+      <h1 data-reveal>${esc(i.title)}</h1>
+      <p class="dek" data-reveal>${esc(i.dek)}</p>
+      <div class="meta k" data-reveal><span>${byline(i)}</span><span>${date(i.date)}</span><span>${esc(i.length)}</span></div>
+      <div class="prose">${data.sampleBody.map((p) => `<p data-reveal>${esc(p)}</p>`).join("")}</div>
+      <a class="more" href="#/hub"><span>&larr;</span> Back to holdings</a>
+    </article>
+    ${foot}`;
+  },
+
+  about: () => `
+    <section class="sec about">
+      <p class="k lede-k" data-reveal>About</p>
+      <h1 data-reveal>Who we are</h1>
+      ${data.about.map((p) => `<p data-reveal>${esc(p)}</p>`).join("")}
+      <dl data-reveal>
+        ${data.editors.map((e) => `<dt>${esc(e.role)}</dt><dd>${esc(e.name)}</dd>`).join("")}
+        <dt>Write to us</dt><dd><a href="mailto:${esc(data.contact)}" style="color:var(--accent)">${esc(data.contact)}</a></dd>
+      </dl>
+    </section>
+    ${foot}`,
+
+  submit: () => `
+    <section class="sec submit">
+      <p class="k lede-k" data-reveal>Open call</p>
+      <h1 data-reveal>Submit to <i style="color:var(--accent);font-weight:300">The Exchange</i></h1>
+      <div data-reveal>${EX.submitBody()}</div>
+    </section>
+    ${foot}`
+}, { outMs: 720 });
+</script>
+</body>
+</html>
