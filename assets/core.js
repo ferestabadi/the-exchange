@@ -190,7 +190,7 @@
   const bar = document.createElement("nav");
   bar.className = "concept-bar";
   bar.setAttribute("aria-label", "Design concepts");
-  bar.innerHTML = `<a href="../${prev}/" aria-label="Previous concept">&larr;</a><b>Concept ${n} of 5</b><a href="../${next}/" aria-label="Next concept">&rarr;</a><a href="../../">All concepts</a>`;
+  bar.innerHTML = `<a href="../${prev}/index.html" aria-label="Previous concept">&larr;</a><b>Concept ${n} of 5</b><a href="../${next}/index.html" aria-label="Next concept">&rarr;</a><a href="../../index.html">All concepts</a>`;
   document.body.appendChild(bar);
   let last = 0;
   addEventListener("scroll", () => {
