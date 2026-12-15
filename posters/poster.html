@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Exchange · Call for submissions</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/*
+  The Exchange: call for submissions poster, A4 portrait.
+  One template; the design after "#" picks the background and card,
+  e.g. poster.html#dots. The designs are listed in DESIGNS below.
+*/
+@page{size:A4;margin:0}
+:root{--ink:#1b1916;--muted:#5e5a52;--faint:#8a857a;--line:rgba(27,25,22,.22);--ivory:#f6f1e6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:210mm;height:297mm}
+body{font-family:Lato,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow:hidden}
+.page{position:relative;width:210mm;height:297mm;overflow:hidden;background:var(--ivory)}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .38 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* The card */
+.stage{position:absolute;inset:0;display:grid;place-items:center}
+.card{position:relative;width:138mm;padding:13mm 13mm 11mm;background:var(--ivory);text-align:center}
+.card.paper{box-shadow:0 .4mm .6mm rgba(40,30,20,.10),0 3mm 6mm rgba(40,30,20,.10),0 14mm 28mm rgba(40,30,20,.20)}
+.card.paper::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.35),transparent 40%,rgba(0,0,0,.025))}
+.card.glass{background:linear-gradient(140deg,rgba(255,252,245,.74),rgba(255,252,245,.52));
+  backdrop-filter:blur(7mm) saturate(1.25);-webkit-backdrop-filter:blur(7mm) saturate(1.25);
+  border:.3mm solid rgba(255,255,255,.75);border-radius:5mm;
+  box-shadow:inset 0 .4mm 0 rgba(255,255,255,.95),inset 0 -.3mm 0 rgba(255,255,255,.35),inset 0 0 8mm rgba(255,255,255,.25),0 12mm 30mm rgba(20,25,40,.22)}
+.card.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120% 60% at 15% 0%,rgba(255,255,255,.55),transparent 55%)}
+.card.bare{background:none;box-shadow:none}
+.card > *{position:relative}
+
+/* Content */
+.partners{display:flex;justify-content:space-between;align-items:center;height:9mm}
+.partners img{height:8.5mm;width:auto}
+.partners .ibacc{height:9.5mm}
+.logo{display:block;width:58mm;margin:7mm auto 0}
+.rule{height:.25mm;background:var(--line);margin:8mm auto 0;width:18mm}
+h1{font-family:"Libre Baskerville",serif;font-weight:400;text-transform:uppercase;letter-spacing:.07em;font-size:10.6mm;line-height:1.14;margin-top:8mm}
+.issue{font-weight:700;font-size:2.65mm;letter-spacing:.32em;text-transform:uppercase;margin-top:5mm;color:var(--ink)}
+.issue span{color:var(--faint);margin:0 .6em}
+.intro{font-family:"Libre Baskerville",serif;font-style:italic;font-size:4.1mm;line-height:1.6;color:var(--muted);max-width:92mm;margin:7mm auto 0}
+.cats{list-style:none;display:inline-grid;grid-template-columns:auto auto;column-gap:5mm;row-gap:2.6mm;text-align:left;margin:8mm auto 0;padding:5.5mm 0;border-top:.25mm solid var(--line);border-bottom:.25mm solid var(--line);min-width:86mm}
+.cats li{display:contents}
+.cats b{font-family:"Libre Baskerville",serif;font-weight:400;font-size:3.5mm;color:var(--faint);text-align:right}
+.cats span{font-weight:700;font-size:3.1mm;letter-spacing:.16em;text-transform:uppercase;line-height:1.35}
+.cats em{display:block;font-style:normal;font-weight:400;letter-spacing:.04em;text-transform:none;color:var(--muted);font-size:2.9mm;margin-top:.6mm}
+.cta{display:flex;align-items:center;justify-content:center;gap:6mm;margin-top:8mm;text-align:left}
+.qr{width:26mm;height:26mm;padding:2.4mm;background:#f6f1e6;flex:none}
+.scan{font-family:"Libre Baskerville",serif;font-size:4.2mm;line-height:1.35}
+.url{font-size:3mm;letter-spacing:.02em;margin-top:1.6mm;color:var(--muted)}
+.by{font-weight:700;font-size:2.65mm;letter-spacing:.2em;text-transform:uppercase;margin-top:3.6mm}
+.note{font-size:2.6mm;color:var(--faint);margin-top:1.2mm}
+
+/* Left-aligned editorial variant (closest to the Folio site) */
+.left .card{text-align:left}
+.left .logo{margin-left:0}
+.left .rule{margin-left:0}
+.left .intro{margin-left:0}
+.left .cats{margin-left:0}
+.left .cta{justify-content:flex-start}
+
+/* Folio: full page, no card */
+.full .stage{place-items:stretch;padding:20mm 20mm 18mm}
+.full .card{width:auto;padding:0;display:flex;flex-direction:column;transform:none}
+.full .logo{width:70mm;margin-top:16mm}
+.full h1{font-size:15.5mm;line-height:1.08;margin-top:auto}
+.full .issue{margin-top:7mm}
+.full .intro{font-size:5mm;max-width:120mm;margin-top:9mm}
+.full .cats{margin-top:12mm;min-width:0;width:100%;grid-template-columns:12mm 1fr}
+.full .cats b{text-align:left}
+.full .cta{margin-top:auto;padding-top:12mm}
+
+/* Dark text on a light card stays dark; captions on dark grounds */
+.credit{position:absolute;right:7mm;bottom:5mm;font-size:2.1mm;letter-spacing:.06em;color:rgba(27,25,22,.45)}
+.dark .credit{color:rgba(246,241,230,.5)}
+</style>
+</head>
+<body>
+<div class="page" id="page">
+  <div class="bg" id="bg"></div>
+  <div class="grain" id="grain"></div>
+  <div class="stage">
+    <div class="card" id="card">
+      <div class="partners"><img class="iba" src="assets/iba-ink.png" alt="IBA"><img class="ibacc" src="assets/ibacc-ink.png" alt="IBACC"></div>
+      <img class="logo" src="assets/exchange-horizontal-ink.svg" alt="The Exchange">
+      <h1>Call for<br>Submissions</h1>
+      <p class="issue">Issue 001<span>·</span>31 January 2027</p>
+      <p class="intro">The Exchange invites IBA students to submit original work for its inaugural issue.</p>
+      <ol class="cats">
+        <li><b>I.</b><span>Essays</span></li>
+        <li><b>II.</b><span>Short Fiction<em>100 words max</em></span></li>
+        <li><b>III.</b><span>Travelogue</span></li>
+        <li><b>IV.</b><span>Photography</span></li>
+      </ol>
+      <div class="cta">
+        <img class="qr" src="assets/qr.svg" alt="QR code to the submission form">
+        <div>
+          <p class="scan">Scan for guidelines<br>and to submit</p>
+          <p class="url">forms.gle/SXZu1NDdC1SVanLF9</p>
+          <p class="by">Submit by 1st January, 2027</p>
+          <p class="note">Use your official IBA email.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="credit" id="credit"></p>
+</div>
+<script>
+const A = "assets/art/";
+const DESIGNS = {
+  folio:    { name: "01 Folio",          bg: "#f3eee2", card: "bare", left: true, full: true },
+  dots:     { name: "02 Spray dots",     bg: `url(${A}dots.jpg)`, card: "paper", credit: "Background: reference painting (draft only)" },
+  circles:  { name: "03 Watercolour",    bg: `url(${A}circles.jpg)`, card: "paper", credit: "Background: reference watercolour (draft only)" },
+  kasumi:   { name: "04 Kasumi glass",   bg: "radial-gradient(60% 45% at 18% 12%,#f4c9c0 0,transparent 70%),radial-gradient(55% 40% at 88% 28%,#c9d7e8 0,transparent 70%),radial-gradient(70% 50% at 70% 92%,#e9d9a8 0,transparent 70%),radial-gradient(60% 45% at 10% 80%,#d7cbe3 0,transparent 70%),#f3eee4", card: "glass", credit: "Kasumi gradient: sakura, asagi, yamabuki" },
+  lilies:   { name: "05 Monet glass",    bg: `url(${A}monet-lilies.jpg)`, card: "glass", credit: "Claude Monet, Water Lilies, 1906 · Art Institute of Chicago" },
+  wheat:    { name: "06 Monet wheat",    bg: `url(${A}monet-wheat.jpg)`, card: "paper", credit: "Claude Monet, Stacks of Wheat, 1890–91 · Art Institute of Chicago" },
+  wave:     { name: "07 Hokusai band",   bg: "#f3eee2", card: "paper", lower: true, credit: "Katsushika Hokusai, The Great Wave, c. 1830 · Art Institute of Chicago" },
+  zojoji:   { name: "08 Ghost print",    bg: "#e3e1dc", card: "paper ghost", credit: "Kawase Hasui, Snow at Zōjō-ji, 1929 · Art Institute of Chicago" },
+  nocturne: { name: "09 Nocturne",       bg: `url(${A}whistler.jpg)`, card: "paper", dark: true, credit: "J. M. Whistler, Nocturne: Blue and Gold, 1872 · Art Institute of Chicago" }
+};
+const d = DESIGNS[location.hash.slice(1)] || DESIGNS.folio;
+document.title = "The Exchange poster · " + d.name;
+const page = document.getElementById("page"), bg = document.getElementById("bg"), card = document.getElementById("card");
+bg.style.background = d.bg;
+if (!d.bg.includes("repeat-x")) bg.style.backgroundSize = "cover";
+card.className = "card " + d.card;
+if (d.left) page.classList.add("left");
+if (d.dark) page.classList.add("dark");
+document.getElementById("credit").textContent = d.credit || "";
+
+if (d.full) {
+  // Folio: the whole page is the paper, framed by a hairline, with a large faint temple
+  page.classList.add("full");
+  bg.insertAdjacentHTML("afterend", `<img src="assets/exchange-mark-ink.svg" style="position:absolute;right:-52mm;top:150mm;width:165mm;opacity:.035">
+    <div style="position:absolute;inset:9mm;border:.25mm solid rgba(27,25,22,.28)"></div>`);
+}
+if (d.lower) {
+  // Hokusai: the wave fills the top of the page, the card overlaps its lower edge
+  bg.insertAdjacentHTML("afterend", `<div style="position:absolute;left:0;right:0;top:0;height:150mm;background:url(${A}hokusai-wave.jpg) center 40%/cover"></div>`);
+  document.querySelector(".stage").style.placeItems = "end center";
+  document.querySelector(".stage").style.paddingBottom = "16mm";
+}
+if (d.card.includes("ghost")) {
+  // Like the reference menu: the art barely shows through the card
+  card.style.width = "150mm";
+  card.style.background = `linear-gradient(rgba(246,241,230,.93),rgba(246,241,230,.93)),url(${A}hasui-zojoji.jpg) center/cover`;
+}
+</script>
+</body>
+</html>
